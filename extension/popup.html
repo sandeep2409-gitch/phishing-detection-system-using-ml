@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { width: 300px; font-family: 'Segoe UI', sans-serif; background: #020617; color: white; padding: 15px; }
+    .header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+    .status-box { padding: 15px; border-radius: 12px; text-align: center; margin-bottom: 10px; border: 1px solid #1e293b; }
+    .safe { border-color: #10b981; color: #10b981; }
+    .malicious { border-color: #ef4444; color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+    .btn { background: #3b82f6; color: white; border: none; width: 100%; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .engine-tag { font-size: 10px; color: #64748b; margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div style="background:#3b82f6; padding:5px; border-radius:5px;">🛡️</div>
+    <b style="font-size: 14px;">PHISHGUARD PRO</b>
+  </div>
+
+  <div id="result" class="status-box">
+    <p style="font-size: 12px; color: #94a3b8;">Click below to scan this tab</p>
+  </div>
+
+  <button id="scanBtn" class="btn">SCAN CURRENT PAGE</button>
+  
+  <div style="margin-top: 10px; border-top: 1px solid #1e293b; padding-top: 10px;">
+    <div class="engine-tag" id="engAdv">Structural Engine: --</div>
+    <div class="engine-tag" id="engBasic">Pattern Engine: --</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

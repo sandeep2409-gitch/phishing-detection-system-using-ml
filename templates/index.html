@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard Pro | AI Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap');
+        
+        body { 
+            background: #020617; 
+            color: white; 
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .glass { 
+            background: rgba(15, 23, 42, 0.6); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        #needle {
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: 50% 90%;
+            transform: rotate(-90deg);
+        }
+
+        .scan-anim {
+            background: linear-gradient(to bottom, transparent, #3b82f6, transparent);
+            height: 100px;
+            width: 100%;
+            position: absolute;
+            animation: scanMove 2s infinite;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        @keyframes scanMove {
+            0% { top: -100px; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body class="min-h-screen p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="flex justify-between items-center mb-12">
+            <div>
+                <h1 class="text-3xl font-bold tracking-tighter italic">PHISHGUARD <span class="text-blue-500">PRO</span></h1>
+                <p class="text-slate-500 text-xs font-mono tracking-widest uppercase">Dual-Engine Threat Intelligence</p>
+            </div>
+            <div class="flex gap-4">
+                <div class="glass px-4 py-2 rounded-full text-xs font-mono border-blue-500/30 text-blue-400">● SYSTEM LIVE</div>
+                <div class="glass px-4 py-2 rounded-full text-xs font-mono border-slate-700 text-slate-400">V2.4.0</div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="lg:col-span-2 space-y-8">
+                <div class="glass p-8 rounded-[2rem] relative overflow-hidden">
+                    <div id="scanOverlay" class="scan-anim hidden"></div>
+                    
+                    <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
+                        URL DNA ANALYZER
+                    </h2>
+
+                    <div class="relative flex gap-3">
+                        <input type="text" id="urlInput" placeholder="Enter target URL for deep scan..." 
+                               class="w-full bg-slate-900 border border-slate-700 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                        <button onclick="analyzeURL()" class="bg-blue-600 hover:bg-blue-500 px-8 rounded-2xl font-bold transition-transform active:scale-95">
+                            SCAN
+                        </button>
+                    </div>
+
+                    <div id="results" class="hidden mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center border-t border-slate-800 pt-8">
+                        <div class="flex flex-col items-center">
+                            <svg viewBox="0 0 100 60" class="w-64">
+                                <path d="M10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+                                <path d="M10 50 A 40 40 0 0 1 90 50" fill="none" stroke="url(#gaugeGradient)" stroke-width="8" stroke-linecap="round" opacity="0.3"/>
+                                <defs>
+                                    <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#10b981" />
+                                        <stop offset="100%" stop-color="#ef4444" />
+                                    </linearGradient>
+                                </defs>
+                                <g id="needle"><line x1="50" y1="50" x2="50" y2="15" stroke="white" stroke-width="2"/></g>
+                            </svg>
+                            <h3 id="verdict" class="text-3xl font-black mt-2">--</h3>
+                            <p id="confText" class="text-slate-500 font-mono text-xs">--</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="glass p-4 rounded-xl flex justify-between">
+                                <span class="text-slate-400">SSL STATUS</span>
+                                <span id="resHttps" class="font-bold">--</span>
+                            </div>
+                            <div class="glass p-4 rounded-xl flex justify-between">
+                                <span class="text-slate-400">STRUCTURAL RISK</span>
+                                <span id="resRisk" class="font-bold">--</span>
+                            </div>
+                            <div class="glass p-4 rounded-xl flex justify-between">
+                                <span class="text-slate-400">ENGINE ID</span>
+                                <span class="font-bold text-blue-400">ADV-RF-48</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="glass p-6 rounded-2xl border-l-4 border-blue-500">
+                        <h4 class="text-xs font-mono text-slate-500 mb-2 uppercase">Heuristic Layer</h4>
+                        <p class="text-lg font-bold">48 Parameters</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border-l-4 border-indigo-500">
+                        <h4 class="text-xs font-mono text-slate-500 mb-2 uppercase">Keyword Layer</h4>
+                        <p class="text-lg font-bold">Defacement Check</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border-l-4 border-purple-500">
+                        <h4 class="text-xs font-mono text-slate-500 mb-2 uppercase">Inference Time</h4>
+                        <p class="text-lg font-bold">~0.04ms</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-8">
+                <div class="glass p-6 rounded-[2rem]">
+                    <h3 class="font-bold mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        ACTIVE MODULES
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 text-xs font-bold">01</div>
+                            <div>
+                                <p class="text-sm font-bold">Structural DNA</p>
+                                <p class="text-xs text-slate-500">Analyzes URL anatomy for typosquatting.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-400 text-xs font-bold">02</div>
+                            <div>
+                                <p class="text-sm font-bold">Random Forest Classifier</p>
+                                <p class="text-xs text-slate-500">ML voting ensemble for zero-day threats.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400 text-xs font-bold">03</div>
+                            <div>
+                                <p class="text-sm font-bold">Manual Safety Net</p>
+                                <p class="text-xs text-slate-500">Hybrid blacklist/whitelist bypass layer.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-6 rounded-[2rem] h-[300px] overflow-hidden relative">
+                    <h3 class="font-bold mb-4">LIVE ANALYSIS LOG</h3>
+                    <div id="log" class="font-mono text-[10px] space-y-2 text-slate-400">
+                        <p>> System initialized...</p>
+                        <p>> Waiting for input...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addLog(msg) {
+            const log = document.getElementById('log');
+            const p = document.createElement('p');
+            p.innerText = `> ${msg}`;
+            log.prepend(p);
+        }
+
+        async function analyzeURL() {
+            const url = document.getElementById('urlInput').value;
+            if(!url) return;
+
+            document.getElementById('scanOverlay').classList.remove('hidden');
+            addLog(`Scanning target: ${url}`);
+
+            try {
+                const res = await fetch('http://127.0.0.1:5000/predict', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({url: url})
+                });
+                const data = await res.json();
+
+                document.getElementById('scanOverlay').classList.add('hidden');
+                document.getElementById('results').classList.remove('hidden');
+
+                // Update Needle
+                const conf = parseFloat(data.confidence);
+                const rotation = data.status === "MALICIOUS" ? (conf / 100 * 90) : (-90 + (100-conf)/100 * 90);
+                document.getElementById('needle').style.transform = `rotate(${rotation}deg)`;
+
+                // Update Text
+                const verdict = document.getElementById('verdict');
+                verdict.innerText = data.status;
+                verdict.className = data.status === "MALICIOUS" ? "text-3xl font-black mt-2 text-red-500" : "text-3xl font-black mt-2 text-emerald-400";
+                
+                document.getElementById('confText').innerText = `${data.confidence} CONFIDENCE`;
+                document.getElementById('resHttps').innerText = data.analysis.https.toUpperCase();
+                document.getElementById('resRisk').innerText = data.status === "MALICIOUS" ? "CRITICAL" : "MINIMAL";
+                
+                addLog(`Analysis complete: ${data.status} (${data.confidence})`);
+
+            } catch(e) {
+                addLog("ERROR: Backend connection failed.");
+            }
+        }
+    </script>
+</body>
+</html>
